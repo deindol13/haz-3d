@@ -7,7 +7,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1f22;--ink:#f4f0ea;--sub:#b9b1a8;--line:#3b3e42;--acc:#e8673f;--sky1:#16283a;--sky2:#35506a;--on:#1d1f22;--tg:#3b3e42}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1d1f22;--ink:#f4f0ea;--sub:#b9b1a8;--line:#3b3e42;--acc:#e8673f;--sky1:#16283a;--sky2:#35506a;--on:#1d1f22;--tg:#3b3e42}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}@supports(height:100dvh){body{height:100dvh}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 #view{position:relative;flex:1;min-height:0;background:linear-gradient(var(--sky1),var(--sky2) 75%);overflow:hidden}
 canvas{position:absolute;left:0;top:0;display:block;touch-action:none;outline-offset:-3px}
@@ -54,12 +54,13 @@ body.mer #mer{display:block}body.mer #panel,body.mer h1,body.mer #cams,body.mer 
 #mer h2{font-size:21px;line-height:1.2;margin:10px 0 4px}#mer p{margin:0;color:var(--sub)}
 #mform{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}
 #mbe{flex:1 1 90px;height:54px;font:600 26px system-ui,-apple-system,sans-serif;padding:0 14px;color:var(--ink);background:var(--bg);border:2px solid var(--sub);border-radius:12px}#mbe:focus{outline:0;border-color:var(--acc)}
-#me{font-size:20px}#mok,#mcopy{flex:1 1 100%;min-height:52px;border-radius:12px;background:var(--acc);color:var(--on);font-size:17px}
+#me{font-size:20px}#mn{flex:0 0 auto;min-height:52px;padding:0 16px;border:2px solid var(--acc);border-radius:12px;color:var(--acc);font-size:16px}#me{flex:0 0 auto}#mform:before{content:'';order:1;flex:0 0 100%;height:0;margin-top:-10px}#mn,#mok{order:2}
+#mok{flex:1 1 0}#mcopy{flex:1 1 100%}#mok,#mcopy{min-height:52px;border-radius:12px;background:var(--acc);color:var(--on);font-size:17px}
 #mer #mhiba{color:var(--ink);font-weight:600;margin-top:8px}#mall{font-size:14px;margin-top:2px}
 #mvissza{position:absolute;right:10px;top:10px;display:none;background:var(--bg);border-radius:10px;padding:0 14px;z-index:2}body.mer.mozg #mvissza{display:block}
 #mkapcs{color:var(--acc);padding:0 4px;font-size:14px}#mlink{display:block;width:100%;height:46px;font:16px system-ui,-apple-system,sans-serif;padding:0 12px;color:var(--ink);background:var(--bg);border:2px solid var(--sub);border-radius:10px}
 #mszov{width:100%;height:96px;font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:10px}
-body.kb #mcsik,body.kb #mlab,body.kb #mall,body.kb #mkapcs,body.kb #mh{display:none}body.kb #mer{padding:6px 14px 8px}body.kb #mer h2{font-size:17px;margin:2px 0}body.kb #mform{margin-top:6px;flex-wrap:nowrap}body.kb #mok{flex:0 0 auto;padding:0 14px;font-size:15px}body.kb #mbe{height:46px;font-size:22px}body.kb #mok{min-height:46px}
+body.kb #mcsik,body.kb #mlab,body.kb #mall,body.kb #mkapcs,body.kb #mh{display:none}body.kb #mer{padding:6px 14px 8px}body.kb #mer h2{font-size:17px;margin:2px 0}body.kb #mform{margin-top:6px;flex-wrap:nowrap}body.kb #mform:before{display:none}body.kb #mok,body.kb #mn{flex:0 0 auto;padding:0 12px;font-size:15px;min-height:46px}body.kb #mok span{display:none}body.kb #mform{gap:8px}body.kb #mbe{height:46px;font-size:22px}body.kb #mok{min-height:46px}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="view"><h1>Házmodell<small id="sub"></small></h1>
@@ -101,9 +102,9 @@ body.kb #mcsik,body.kb #mlab,body.kb #mall,body.kb #mkapcs,body.kb #mh{display:n
 <section id="mer" aria-label="Méretek kitöltése"><div>
 <div id="mfej"><span id="mhely"></span><span id="msz"></span><button id="mx">Bezárás</button></div><div id="mcsik"><i></i></div>
 <div id="mkerd"><h2 id="mk"></h2><p id="mh"></p>
-<form id="mform" novalidate><input id="mbe" type="text" autocomplete="off" enterkeyhint="next" aria-labelledby="mk"><span id="me"></span><button id="mok">Mentés és következő</button></form>
+<form id="mform" novalidate><input id="mbe" type="text" autocomplete="off" enterkeyhint="next" aria-labelledby="mk"><span id="me"></span><button type="button" id="mn"></button><button id="mok">Mentés<span> és következő</span></button></form>
 <p id="mhiba" role="alert" hidden></p>
-<div id="mlab"><button id="mb">Vissza</button><button id="mn">Kihagyom</button></div></div>
+<div id="mlab"><button id="mb">Vissza</button></div></div>
 <div id="mveg" hidden><h2 id="mvc"></h2><p id="mvs"></p><div style="display:flex;margin-top:12px"><button type="button" id="mcopy">Számok másolása</button></div><textarea id="mszov" readonly hidden aria-label="Beírt számok"></textarea><div><button id="mvb" style="color:var(--acc);padding:0 4px">Vissza a méretekhez</button></div></div>
 <p id="mall" role="status"></p><button id="mkapcs" type="button" hidden>Összekötés a táblázattal</button><input id="mlink" type="text" hidden autocomplete="off" placeholder="Ide illeszd be a személyes linket" aria-label="Személyes link">
 </div></section>
@@ -1479,7 +1480,7 @@ function size(){const w=view.clientWidth,h=view.clientHeight;ren.setPixelRatio(M
 // --- méretkitöltő: a kérdések a meresek.json-ból jönnek; menteni csak a személyes linkkel lehet (a mentési cím és a kód nincs a forrásban)
 const Q=D.meresek,MK='haz3d-meret',CK='haz3d-kapcsolat',mt=(i,t)=>{$(i).textContent=t};
 const tar=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-let mq=null,mi=-1,biztos='',elozo=null,kuldes=false,hiba='';const adat=tar(MK)||{};let kap=tar(CK);
+let mvolt=false,mq=null,mi=-1,biztos='',elozo=null,kuldes=false,hiba='';const adat=tar(MK)||{};let kap=tar(CK);
 // a személyes link feldolgozása: új lapon, már nyitott lapon (hashchange) és beillesztve is; az elválasztó pont, ~ vagy kódolt ~ lehet
 function kapcsol(t){let x=String(t);try{x=decodeURIComponent(x)}catch(e){}const h=x.match(/#m=([\w-]{20,200})[.~]([a-zA-Z0-9]{16,100})/);if(!h)return false;kap={u:h[1],k:h[2]};hiba='';tar(CK,kap);return true}
 function hashbol(){if(!/^#m=/.test(location.hash))return false;const ok=kapcsol(location.hash);if(ok)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return true}
@@ -1490,23 +1491,30 @@ async function hiv(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),2
 // részmérések (A2): a táblázatba a különbség megy, belül mért mínusz kívül mért
 function szamol(q){if(!q.resz)return;const[k,b]=Q.filter(x=>x.resz===q.resz).map(x=>x.id);if(van(k)&&van(b)){const v=Math.round((adat[b].v-adat[k].v)*10)/10;if(!van(q.resz)||adat[q.resz].v!==v)adat[q.resz]={v,t:0}}else delete adat[q.resz]}
 function allapot(){const n=uj().length;
- $('mkapcs').hidden=!!kap;if(kap)$('mlink').hidden=true;mt('mall',!kap?'A számok ezen a telefonon maradnak meg.':kuldes?'Mentés a táblázatba…':n?n+' szám még csak a telefonon van meg. '+(hiba||'Hamarosan újra próbálom.'):Q.some(kesz)?'Minden beírt szám a táblázatban van.':'')}
+ $('mkapcs').hidden=!!kap;if(kap)$('mlink').hidden=true;mt('mall',!kap?'Nincs összekötve a táblázattal, a számok csak ezen az eszközön maradnak meg.':kuldes?'Mentés a táblázatba…':n?n+' szám még csak ezen az eszközön van meg. '+(hiba||'Hamarosan újra próbálom.'):hiba||(ido?'Összekötve a táblázattal, frissítve: '+ido:'Kapcsolódás a táblázathoz…'))}
 // a küldés háttérben fut; ami nem ment át, a telefonon marad, és később újra elindul
 async function kuld(){if(!kap||kuldes)return;const l=uj();if(!l.length)return allapot();kuldes=true;allapot();const m={};for(const id of l)m[id]=adat[id].v;let ok=false;
  try{const j=await hiv({mit:'ment',ertek:m});for(const id of j.mentve||[])if(adat[id]&&adat[id].v===m[id])adat[id].t=1;tar(MK,adat);hiba=j.kimaradt&&j.kimaradt.length?'A táblázat nem fogadta el: '+j.kimaradt.join(', ')+'.':'';ok=!hiba}
  catch(e){hiba=/kod/.test(e.message)?'A személyes link kódja nem jó.':'A mentés most nem sikerült, újra próbálom.'}
- kuldes=false;allapot();if(ok&&uj().length)kuld()}
-async function betolt(){if(!kap)return;try{const j=await hiv({mit:'lista'});for(const id of KI){const v=j.ertek[id];if(typeof v==='number'){if(!van(id)||adat[id].t)adat[id]={v,t:1}}else if(van(id)&&adat[id].t)delete adat[id]}tar(MK,adat);hiba='';
-  if(document.body.classList.contains('mer')){if(mq&&kesz(mq)&&!$('mbe').value&&document.activeElement!==$('mbe'))kovetkezo(mi);else fejlec()}}catch(e){hiba=/kod/.test(e.message)?'A személyes link kódja nem jó.':'A táblázatot most nem érem el.'}allapot();kuld()}
+ kuldes=false;allapot();if(ok)mentes++;if(ok&&uj().length)kuld()}
+// a táblázat az elsődleges: ami ott van, az itt is kész; ami onnan törlődött, azt újra kérdezi. A még el nem küldött számot nem írja felül.
+let tolt=false,mentes=0,ido='';
+async function betolt(){if(!kap||tolt||kuldes)return;tolt=true;const m0=mentes,regi=Q.filter(kesz).length;
+ try{const j=await hiv({mit:'lista'});if(m0===mentes&&!kuldes){for(const id of KI){if(van(id)&&!adat[id].t)continue;const v=j.ertek[id],uj=typeof v==='number'?v:null;if(uj===(van(id)?adat[id].v:null))continue;
+   if(uj===null)delete adat[id];else adat[id]={v:uj,t:1};if(van(id)||uj===null)for(const q of Q)if(q.resz===id&&regi)delete adat[q.id]}
+   tar(MK,adat);hiba='';ido=new Date().toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'});
+   if(document.body.classList.contains('mer')){if(!mq){if(Q.filter(kesz).length!==regi)veg()}else if(kesz(mq)&&!mvolt&&!$('mbe').value.trim())kovetkezo(mi);else fejlec()}}}
+ catch(e){hiba=/kod/.test(e.message)?'A személyes link kódja nem jó.':'A táblázatot most nem érem el, újra próbálom.'}
+ tolt=false;allapot();kuld()}
 addEventListener('hashchange',()=>{if(hashbol()){if(document.body.classList.contains('mer')){allapot();betolt()}else mnyit()}});
-addEventListener('online',kuld);setInterval(()=>{if(document.body.classList.contains('mer'))kuld()},20000);
+addEventListener('online',kuld);const szink=()=>{if(document.body.classList.contains('mer')&&!document.hidden)uj().length?kuld():betolt()};setInterval(szink,15000);document.addEventListener('visibilitychange',szink);addEventListener('pageshow',szink);
 function fejlec(){const n=Q.filter(kesz).length;mt('msz',n+' / '+Q.length+' kész');$('mcsik').firstChild.style.width=n/Q.length*100+'%'}
 function mnez(){const q=mq,t=q.cel||q.a.map((v,i)=>(v+q.b[i])/2),a=q.az*Math.PI/180,e=q.el*Math.PI/180;cam.fov=42;cam.near=.05;
  const asp=view.clientWidth/view.clientHeight,d=q.d*Math.max(1,1/asp);ctl.target.set(t[0],t[1],-t[2]);cam.position.set(t[0]+Math.sin(a)*Math.cos(e)*d,t[1]+Math.sin(e)*d,-t[2]+Math.cos(a)*Math.cos(e)*d);
  Object.assign(ctl,{enablePan:true,enableZoom:true,rotateSpeed:.6,minDistance:.5,maxDistance:q.d*4,maxPolarAngle:1.54,minPolarAngle:0});cam.updateProjectionMatrix();ctl.update();document.body.classList.remove('mozg');inval()}
 ctl.addEventListener('start',()=>{if(mq)document.body.classList.add('mozg')});
-function kerdes(i){mi=i;mq=Q[i];biztos='';$('mkerd').hidden=false;$('mveg').hidden=true;$('mhiba').hidden=true;mt('mhely',mq.hely);mt('mk',mq.k);mt('mh',mq.h);mt('me',mq.e);
- const v=van(mq.id)?adat[mq.id].v:null;$('mbe').value=v==null?'':sz(v);$('mbe').inputMode=mq.e==='db'?'numeric':'decimal';mt('mn',!kesz(mq)?'Kihagyom':'Következő');
+function kerdes(i){mi=i;mq=Q[i];biztos='';$('mkerd').hidden=false;$('mveg').hidden=true;$('mhiba').hidden=true;if(mq.resz&&!van(mq.id)&&van(mq.resz)){mt('mhiba','Ez már megvan: a szintkülönbség '+sz(Math.abs(adat[mq.resz].v))+' cm a táblázatban. Nyugodtan lépj tovább.');$('mhiba').hidden=false}mt('mhely',mq.hely);mt('mk',mq.k);mt('mh',mq.h);mt('me',mq.e);
+ const v=van(mq.id)?adat[mq.id].v:null;mvolt=kesz(mq);$('mbe').value=v==null?'':sz(v);$('mbe').inputMode=mq.e==='db'?'numeric':'decimal';mt('mn',!kesz(mq)?'Kihagyás':'Következő');
  $('mb').style.visibility=i?'visible':'hidden';S.room=null;S.st='now';S.vw=mq.vw||'out';S.lv=mq.vw?'gf':'all';apply();fejlec();allapot();mnez()}
 function kovetkezo(i){for(let n=0;n<Q.length;n++){const j=(i+1+n)%Q.length;if(j<=i)break;if(!kesz(Q[j]))return kerdes(j)}veg()}
 function veg(){const n=Q.filter(kesz).length,h=Q.length-n;mi=Q.length;mq=null;$('mkerd').hidden=true;$('mveg').hidden=false;$('mszov').hidden=true;mt('mhely','');mt('mvc',h?'Végigértél, '+h+' méret maradt ki':'Minden méret megvan');mt('mvs',h?'A kihagyottakat bármikor pótolhatod.':'Köszönöm, ebből már pontosítható a modell.');mt('mvb',h?'Kihagyott méretek':'Vissza a méretekhez');$('mcopy').hidden=!n;fejlec();allapot();S.vw='out';S.lv='all';look('yard')}

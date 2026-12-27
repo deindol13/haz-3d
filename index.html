@@ -36,14 +36,14 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 .seg button:disabled{opacity:.4}
 #tog button,#fed button{font-size:14px}
-#kf{border-left:1px solid var(--line)!important}
+#fed{flex:0 1 160px}
 #tog button[aria-pressed=true],#fed button[aria-pressed=true]{background:var(--tg);color:var(--ink);box-shadow:inset 0 -3px var(--acc)}
 #info{position:absolute;inset:0;background:var(--bg);overflow:auto;padding:16px 16px 40px;z-index:5}
 #info>div{max-width:820px;margin:auto}#info h2{font-size:24px;line-height:1.1;margin:0 0 10px}#info h3{margin:24px 0 6px;font-size:18px}
 #info li{margin:6px 0}#info ul{padding-left:20px;margin:0}
 #info table{border-collapse:collapse;width:100%}#info td,#info th{padding:7px 8px 7px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}#info td:nth-child(n+2),#info th:nth-child(n+2){text-align:right;white-space:nowrap}
 #close{float:right;border:1px solid var(--line);border-radius:10px;padding:0 14px}
-@media(max-width:600px){.seg button{font-size:14px}#panel{gap:6px}#cams{flex-direction:row;top:auto;bottom:78px;left:10px;right:10px}#cams button{flex:1 1 auto;font-size:13px;padding:0 4px}h1{max-width:92%}}
+@media(max-width:600px){#vw{flex-basis:150px}#fed{flex:1 1 130px}.seg button{font-size:14px}#panel{gap:6px}#cams{flex-direction:row;top:auto;bottom:78px;left:10px;right:10px}#cams button{flex:1 1 auto;font-size:13px;padding:0 4px}h1{max-width:92%}}
 @media(max-height:560px){#panel{flex-wrap:nowrap;overflow-x:auto;justify-content:start}.seg{flex:none}}
 /* --- méretkitöltő */
 #mer{display:none;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
@@ -86,7 +86,7 @@ body.kb #mcsik,body.kb #mlab,body.kb #mall,body.kb #mkapcs,body.kb #mh{display:n
 <li><b>Nyeregtető:</b> +6,88 m-es gerinc, kb. 40° hajlás, a 2026-os metszetek szerint.</li>
 <li><b>Télikert és étkező között:</b> ajtó, külön kérésre. A 2026-os rajzon itt 87×90 cm-es ablak van.</li>
 <li><b>Télikert padlója:</b> a rajz ±0,00 és +0,15 szintet ír, a modell viszont a már megépült burkolat szintjét mutatja (kb. +0,20 m). Emiatt a kerti ajtónál kb. 1,85 m belmagasság marad, ezt a tervezővel egyeztetni kell.</li><li><b>Üvegfal és megépült lépcső:</b> a tervezett üvegfal a lépcső mellvédjének vonalába esik, a modellben arra ül rá.</li><li><b>Belső lépcső:</b> 15 fellépés, az alaprajz szerint. Lépcsőmetszet nincs, a fokok magassága számított.</li>
-<li><b>Télikert és terasz fedése:</b> a B metszet hátteréből mérve. A télikert teteje 2,18 m-ről kb. 3,12 m-re emelkedik a ház felé. Mindkét fedés külön kikapcsolható a nézet alatti gombokkal.</li></ul>
+<li><b>Télikert és terasz fedése:</b> a B metszet hátteréből mérve. A télikert teteje 2,18 m-ről kb. 3,12 m-re emelkedik a ház felé. A télikert fedése a tartószerkezettel és az üvegfalakkal együtt kikapcsolható a „Télikertfedés” gombbal.</li></ul>
 <h3>Megépült részek, mindhárom változatban</h3><ul>
 <li><b>Lépcső a teraszra:</b> 12 fok, ebből három befordul. Mért adatok: 101 cm széles, egy fok 32 cm mély, a magasságok 16,5, majd háromszor 14,5, a többi 24,5, a legfelső 30,5 cm. A terasz mérve 265 cm-rel van az udvar fölött. A fokok összege ennél 3 cm-rel kevesebb, ezt a modell az egyenes fokokon osztja el.</li>
 <li><b>Udvarfalak:</b> 136,5 cm magasak, mért adat. A hosszuk 473 és 266 cm. A csempesáv és a téglafedés fotó alapján készült.</li>
@@ -102,8 +102,8 @@ body.kb #mcsik,body.kb #mlab,body.kb #mall,body.kb #mkapcs,body.kb #mh{display:n
 <div id="panel">
 <div class="seg" id="st" role="group" aria-label="Állapot"><button data-v="now">Jelenlegi</button><button data-v="plan">Tervezett</button><button data-v="idea">Új elképzelések</button></div>
 <div class="seg" id="vw" role="group" aria-label="Nézet"><button data-v="out">Kívül</button><button data-v="in">Belül</button></div>
+<div class="seg" id="fed"><button id="kf">Télikertfedés</button></div>
 <div class="seg w" id="lv" role="group" aria-label="Szint"><button data-v="all">Egész ház</button><button data-v="gf">Földszint</button><button data-v="at">Tetőtér</button><button data-v="roof">Tető</button></div>
-<div class="seg" id="fed" role="group" aria-label="Fedések ki- és bekapcsolása"><button id="tf">Teraszfedés</button><button id="kf">Télikertfedés</button></div>
 <div class="seg w" id="tog" role="group" aria-label="Megjelenítés"><button id="tl">Feliratok</button><button id="te">Becsült részek</button><button id="ti">Pontosság</button><button id="tm">Méretek</button></div>
 </div>
 <section id="mer" aria-label="Méretek kitöltése"><div>
@@ -1177,7 +1177,7 @@ const D={"walls":[{"x0":3.64,"x1":12.16,"z0":0.0,"z1":0.47,"ax":"x","st":"both",
 <script>
 {
 const $=i=>document.getElementById(i),view=$('view');
-const S={st:'plan',vw:'out',lv:'all',lab:true,est:false,tf:true,kf:true,room:null};
+const S={st:'plan',vw:'out',lv:'all',lab:true,est:false,kf:true,room:null};
 if(!window.THREE||!THREE.OrbitControls){$('msg').textContent='A 3D könyvtár nem indult el. Töltsd újra az oldalt.'}
 else try{start()}catch(e){console.error(e);$('msg').textContent='Ezen az eszközön nem indul el a 3D nézet (WebGL szükséges).'}
 function start(){
@@ -1315,7 +1315,7 @@ at('both','ter',0,()=>{flat([[X0,3.58],[3.64,3.58],[3.64,7.39],[.99,7.39],[.99,Z
  flat([[X0-.14,3.5],[3.64,3.5],[3.64,7.54],[.97,7.54],[.97,ZT],[X0-.14,ZT]],0,TT-.13,TT,[M.conc,M.white])});
 at('now','ter',0,()=>flat([[X0-.1,3.54],[3.6,3.54],[3.6,7.5],[1.0,7.5],[1.0,ZT],[X0-.1,ZT]],0,TT,TT+.012,M.turf));
 at('both','ter',0,()=>{slats(V(X0-.05,TT,ZT),V(X0-.05,TT,3.62));slats(V(X0-.05,TT,3.62),V(3.5,TT,3.62));slats(V(1.05,TT,ZT+.05),V(1.05,TT,7.45));slats(V(1.05,TT,7.45),V(3.2,TT,7.45))});
-at('now','tfedn',1,()=>{const y=TT+2.15;for(const x of[0,1.75,3.3])for(const z of[3.7,7.35]){if(x<1&&z>5)continue;box(x-.045,TT,z-.045,x+.045,y,z+.045,M.slat)}box(.99,TT,7.3,1.08,y,7.4,M.slat);box(-.05,TT,ZT-.1,.05,y,ZT,M.slat);
+at('now','ter',1,()=>{const y=TT+2.15;for(const x of[0,1.75,3.3])for(const z of[3.7,7.35]){if(x<1&&z>5)continue;box(x-.045,TT,z-.045,x+.045,y,z+.045,M.slat)}box(.99,TT,7.3,1.08,y,7.4,M.slat);box(-.05,TT,ZT-.1,.05,y,ZT,M.slat);
  for(const q of[[-.1,3.7,3.4,3.7],[1,7.35,3.4,7.35],[0,3.6,0,ZT],[1.75,3.6,1.75,7.45],[3.3,3.6,3.3,7.45],[-.1,ZT-.05,3.4,ZT-.05]])beam(V(q[0],y,q[1]),V(q[2],y,q[3]),.07,.12,M.slat)});
 // --- udvarfalak fedése, burkolat, lábazat, kerti lépcső
 at('both','gfw',0,()=>{const y=CW-.05;slab(V(-1.32,y+.05,10.87),UX,UZ,rc(0,4.96,0,.26),0,.05,M.cop);slab(V(-1.32,y+.05,8.21),UZ,V(-1,0,0),[[0,-.26],[2.66,-.26],[2.66,0],[0,0]],0,-.05,M.cop);
@@ -1407,10 +1407,8 @@ at('plan','chim',0,()=>{box(8.08,2.72,8.35,8.47,7.75,8.73,M.white);box(8.03,7.75
  // tetőfelépítmény és teraszfedés
  const dh=x=>d.a+d.k*x,dn=Math.hypot(1,d.k),pr=[[3.64,2.72],[4.1,2.72],[7.0,rTop(7)-.3],[7.0,dh(7)-.18],[3.64,dh(3.64)-.18]];
  at('plan','dorm',0,()=>{slab(V(0,0,d.z0),UX,UY,pr,0,.15,M.plaster);slab(V(0,0,d.z1-.15),UX,UY,pr,0,.15,M.plaster)});
- // a felépítmény teteje és a terasz fedése a homlokfal síkjában (x = 3,44) válik el, így a teraszfedés külön kikapcsolható
  const fl=(a,b)=>slab(V(a,dh(a),0),UZ,V(1/dn,d.k/dn,0),rc(d.ez0,d.ez1,0,(b-a)*dn),0,-.08,M.metal);
- at('plan','roof',0,()=>fl(3.44,7.12));
- at('plan','tfedp',0,()=>{fl(d.ex0,3.44);
+ at('plan','roof',0,()=>{fl(d.ex0,7.12);
   for(let z=d.ez0+.12;z<d.ez1;z+=.76)beam(V(d.ex0+.1,dh(d.ex0+.1)-.15,z),V(3.64,dh(3.64)-.15,z),.08,.13,M.wood);
   beam(V(1.12,dh(1.12)-.3,d.ez0+.05),V(1.12,dh(1.12)-.3,d.ez1-.05),.14,.18,M.wood);beam(V(d.ex0-.05,dh(d.ex0)-.08,d.ez0),V(d.ex0-.05,dh(d.ex0)-.08,d.ez1),.1,.09,M.metal);
   for(const z of[7.3,5.08,3.68])box(1.05,TT,z-.07,1.19,dh(1.12)-.38,z+.07,M.wood)});
@@ -1434,7 +1432,7 @@ at('plan','chim',0,()=>{box(8.08,2.72,8.35,8.47,7.75,8.73,M.white);box(8.03,7.75
   for(const[a,b]of[[[3.85,.2],[3.85,11]],[[11.95,.2],[11.95,11]],[[3.85,.2],[11.95,.2]],[[3.85,11],[11.95,11]]])beam(V(a[0],2.99,a[1]),V(b[0],2.99,b[1]),.14,.12,M.wood)})}
 // --- tervezett télikert
 at('plan','gfw',1,()=>box(3.74,0,7.42,4.02,.1,8.3,M.tile)); // egy fok az étkező felé
-at('plan','gfw',0,()=>{const post=(x,z,h)=>box(x-.07,0,z-.07,x+.07,h,z+.07,M.wood),gy=x=>tk(x)-.02;
+at('plan','kszer',0,()=>{const post=(x,z,h)=>box(x-.07,0,z-.07,x+.07,h,z+.07,M.wood),gy=x=>tk(x)-.02;
  // hátsó üvegsáv
  for(const x of[-1.19,.3,1.95,3.55])box(x-.07,CW,10.92,x+.07,gy(x)-.1,11.06,M.wood);slab(V(0,0,10.98),UX,UY,[[-1.14,CW+.02],[3.6,CW+.02],[3.6,gy(3.6)-.2],[-1.14,gy(-1.14)-.2]],0,.015,M.glass);
  beam(V(-1.47,gy(-1.47)-.12,10.99),V(3.64,gy(3.64)-.12,10.99),.12,.14,M.wood);
@@ -1461,8 +1459,8 @@ at('both','plate',0,()=>flat([[-2.6,-1.2],[14.3,-1.2],[14.3,12.2],[-2.6,12.2]],0
 at('both','gfw',0,()=>{box(AX,-.3,-.005,2.3,.0,0,M.plaster);box(3.28,-.3,-.005,12.16,.0,0,M.plaster);box(AX-.005,-.3,0,AX,.0,3.58,M.plaster)});
 // --- láthatóság
 const BASE={out:{all:'gfw floor gfs ter anr stair atf atw dorm roof lin chim terr',gf:'gfw floor gfs ter anr stair terr',at:'atf atw dorm roof lin chim ter',roof:'roof dorm'},in:{all:'gfw floor stair plate atf atw ter raf',gf:'gfw floor stair plate',at:'atf atw stair ter dorm',roof:'raf'}};
-// külön kapcsolható fedések: [melyik réteggel látszanak, kapcsoló]
-const FED={tfedn:['ter','tf'],tfedp:['roof','tf'],kfed:['anr','kf']};
+// a tervezett télikert külön kapcsolható: üvegtető, illetve tartószerkezet az üvegfalakkal: [melyik réteggel látszik, kapcsoló]
+const FED={kfed:['anr','kf'],kszer:['gfw','kf']};
 const LIFT={gf:0,at:3.2,roof:3.2};
 const lyr={atf:'at',atw:'at',ter:'at',dorm:'at',raf:'roof',roof:'roof'};
 const on=st=>st==='both'||st===S.st||(S.st==='idea'&&st==='plan')||(S.st==='plan'&&st==='planonly');
@@ -1470,7 +1468,7 @@ let need=true;const inval=()=>{need=true};
 function apply(){
  const walk=!!S.room,set=new Set((walk?BASE.out.all:BASE[S.vw][S.lv]).split(' ')),ex=!walk&&S.vw==='in'&&S.lv==='all',van={};
  for(const k in G){const[st,l]=k.split('|');const f=FED[l],b=f?f[0]:l,v=on(st)&&set.has(b);if(f&&v)van[f[1]]=true;G[k].visible=v&&(!f||S[f[1]]);G[k].position.y=ex?(lyr[b]==='at'?3.2:lyr[b]==='roof'?6:0):0}
- for(const k of['tf','kf']){$(k).setAttribute('aria-pressed',S[k]&&!!van[k]);$(k).disabled=!van[k]}
+ for(const k of['kf']){$(k).setAttribute('aria-pressed',S[k]&&!!van[k]);$(k).disabled=!van[k]}
  M.cut.color.set(!walk&&S.vw==='in'?0x7a7068:0xfbfbfa).convertSRGBToLinear();
  for(const[o,m]of ests)o.material=S.est?M.est:m;
  sun.castShadow=!walk;hemi.intensity=walk?.95:.72;sun.intensity=walk?.35:.68;
@@ -1520,7 +1518,7 @@ for(const b of $('st').children)b.onclick=()=>{S.st=b.dataset.v;if(S.room){const
 for(const b of $('vw').children)b.onclick=()=>{S.vw=b.dataset.v;nice()};
 for(const b of $('lv').children)b.onclick=()=>{S.lv=b.dataset.v;nice()};
 $('out').onclick=nice;$('tl').onclick=()=>{S.lab=!S.lab;apply()};$('te').onclick=()=>{S.est=!S.est;apply()};
-for(const k of['tf','kf'])$(k).onclick=()=>{S[k]=!S[k];apply()};
+$('kf').onclick=()=>{S.kf=!S.kf;apply()};
 $('ti').onclick=()=>{$('info').hidden=!$('info').hidden;apply()};$('close').onclick=()=>{$('info').hidden=true;apply();$('ti').focus()};
 ren.domElement.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key];if(!k)return;e.preventDefault();const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));s.theta+=k[0];s.phi=Math.min(ctl.maxPolarAngle,Math.max(.05,s.phi+k[1]));cam.position.copy(ctl.target).add(V(0,0,0).setFromSpherical(s));ctl.update();if(S.room){const d=eye.clone().sub(cam.position);cam.position.add(d);ctl.target.add(d)}inval()});
 // --- táblázat
@@ -1599,7 +1597,7 @@ if(mi===-2)mnyit();
 const loop=()=>{if(need){need=false;ren.render(scene,cam);placeLabels();showL();nyil()}requestAnimationFrame(loop)};loop();
 document.fonts&&document.fonts.ready.then(()=>{labels();inval()});
 // --- új változat: a böngésző gyorsítótára helyett a legfrissebb oldalt tölti be; gépelés közben nem zavar
-const VALT='de02e1b96069';let nezi=0;
+const VALT='f96a8532c8b6';let nezi=0;
 async function friss(){if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-nezi<5000)return;nezi=Date.now();
  try{const r=await fetch('valtozat.txt?t='+Date.now(),{cache:'no-store'}),v=(await r.text()).trim(),u=new URL(location.href);if(!r.ok||!/^[0-9a-f]{12}$/.test(v)||v===VALT||u.searchParams.get('f')===v)return;
   const m=document.body.classList.contains('mer');if(m&&(szerk||$('mbe').value.trim()||kuldes))return;try{sessionStorage.setItem('haz3d-hol',m?(mq?mq.id:'veg'):'')}catch(e){}
